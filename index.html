@@ -1,1 +1,423 @@
+<!DOCTYPE html>
 
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Oportunidades RS | Encontre seu próximo emprego</title>
+
+<style>
+
+:root {
+
+  --navy:#10233f;
+
+  --green:#19a66a;
+
+  --light:#f3f6fa;
+
+  --text:#243247;
+
+}
+
+* {box-sizing:border-box}
+
+body {
+
+  margin:0;
+
+  font-family:Arial,sans-serif;
+
+  background:var(--light);
+
+  color:var(--text);
+
+}
+
+header {
+
+  background:var(--navy);
+
+  color:white;
+
+  padding:20px 7%;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  flex-wrap:wrap;
+
+  gap:15px;
+
+}
+
+.logo {font-size:23px;font-weight:bold}
+
+.logo span {color:#35cf8a}
+
+nav a {
+
+  color:white;
+
+  text-decoration:none;
+
+  margin-left:18px;
+
+  font-size:14px;
+
+}
+
+.hero {
+
+  background:linear-gradient(120deg,#10233f,#174c62);
+
+  color:white;
+
+  text-align:center;
+
+  padding:65px 20px;
+
+}
+
+.hero h1 {font-size:36px;margin:0 0 15px}
+
+.hero p {color:#d5e5ec}
+
+.search {
+
+  background:white;
+
+  max-width:850px;
+
+  margin:30px auto 0;
+
+  padding:12px;
+
+  border-radius:12px;
+
+  display:flex;
+
+  gap:10px;
+
+  flex-wrap:wrap;
+
+}
+
+input,select {
+
+  padding:14px;
+
+  border:1px solid #dce2e9;
+
+  border-radius:7px;
+
+  flex:1;
+
+  min-width:150px;
+
+  font-size:14px;
+
+}
+
+button {
+
+  background:var(--green);
+
+  color:white;
+
+  border:0;
+
+  border-radius:7px;
+
+  padding:14px 22px;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+}
+
+.container {max-width:1100px;margin:40px auto;padding:0 20px}
+
+.section-title {font-size:25px;color:var(--navy)}
+
+.jobs {
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+  gap:18px;
+
+}
+
+.job {
+
+  background:white;
+
+  padding:22px;
+
+  border-radius:12px;
+
+  border:1px solid #e5eaf0;
+
+}
+
+.job h3 {color:var(--navy);margin-top:0}
+
+.company {color:#66758a;font-size:14px}
+
+.salary {color:var(--green);font-weight:bold}
+
+.tag {
+
+  display:inline-block;
+
+  background:#e8f7ef;
+
+  color:#168653;
+
+  padding:6px 10px;
+
+  border-radius:20px;
+
+  font-size:12px;
+
+  margin:5px 4px 12px 0;
+
+}
+
+.empty {
+
+  display:none;
+
+  background:white;
+
+  padding:25px;
+
+  border-radius:10px;
+
+}
+
+.info {
+
+  background:white;
+
+  padding:28px;
+
+  border-radius:12px;
+
+  margin-top:35px;
+
+}
+
+footer {
+
+  background:var(--navy);
+
+  color:#dce6ef;
+
+  padding:30px 7%;
+
+  text-align:center;
+
+  margin-top:55px;
+
+  font-size:13px;
+
+}
+
+@media(max-width:600px) {
+
+  .hero h1 {font-size:28px}
+
+  nav a {margin:0 10px 0 0}
+
+  header {padding:18px 5%}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">OR <span>Oportunidades RS</span></div>
+
+  <nav>
+
+    <a href="#vagas">Vagas</a>
+
+    <a href="#sobre">Sobre</a>
+
+    <a href="#candidato">Candidatos</a>
+
+  </nav>
+
+</header>
+
+<section class="hero">
+
+  <h1>Seu próximo emprego começa aqui.</h1>
+
+  <p>Conectando pessoas a novas oportunidades.</p>
+
+  <div class="search">
+
+    <input id="termo" placeholder="Cargo ou palavra-chave">
+
+    <input id="cidade" placeholder="Cidade ou estado">
+
+    <button onclick="buscarVagas()">Buscar vagas</button>
+
+  </div>
+
+</section>
+
+<main class="container" id="vagas">
+
+  <h2 class="section-title">Oportunidades em destaque</h2>
+
+  <p>Encontre vagas e descubra novos caminhos profissionais.</p>
+
+  <div class="jobs" id="listaVagas">
+
+    <article class="job" data-termo="auxiliar administrativo" data-cidade="sao paulo">
+
+      <span class="tag">Exemplo demonstrativo</span>
+
+      <h3>Auxiliar Administrativo</h3>
+
+      <p class="company">Empresa demonstrativa</p>
+
+      <p>São Paulo - SP</p>
+
+      <p class="salary">Salário: R$ 2.000,00</p>
+
+      <span class="tag">Presencial</span>
+
+      <span class="tag">CLT</span>
+
+    </article>
+
+    <article class="job" data-termo="atendente" data-cidade="suzano">
+
+      <span class="tag">Exemplo demonstrativo</span>
+
+      <h3>Atendente</h3>
+
+      <p class="company">Empresa demonstrativa</p>
+
+      <p>Suzano - SP</p>
+
+      <p class="salary">Salário: R$ 1.800,00</p>
+
+      <span class="tag">Presencial</span>
+
+      <span class="tag">CLT</span>
+
+    </article>
+
+    <article class="job" data-termo="desenvolvedor" data-cidade="remoto">
+
+      <span class="tag">Exemplo demonstrativo</span>
+
+      <h3>Desenvolvedor Júnior</h3>
+
+      <p class="company">Empresa demonstrativa</p>
+
+      <p>Remoto - Brasil</p>
+
+      <p class="salary">Salário: A combinar</p>
+
+      <span class="tag">Remoto</span>
+
+      <span class="tag">CLT</span>
+
+    </article>
+
+  </div>
+
+  <p class="empty" id="semResultados">Nenhuma vaga encontrada nessa pesquisa.</p>
+
+  <section class="info" id="candidato">
+
+    <h2>Área do candidato</h2>
+
+    <p>Em breve: cadastro, criação de currículo e acompanhamento de candidaturas.</p>
+
+  </section>
+
+  <section class="info" id="sobre">
+
+    <h2>Sobre o Oportunidades RS</h2>
+
+    <p>Um portal criado para aproximar candidatos e empresas, reunindo oportunidades profissionais de todo o Brasil.</p>
+
+    <strong>Conectando pessoas a novas oportunidades.</strong>
+
+  </section>
+
+</main>
+
+<footer>
+
+  Oportunidades RS © 2026<br>
+
+  Portal demonstrativo em desenvolvimento.
+
+</footer>
+
+<script>
+
+function buscarVagas() {
+
+  const termo = document.getElementById("termo").value.toLowerCase();
+
+  const cidade = document.getElementById("cidade").value.toLowerCase();
+
+  const vagas = document.querySelectorAll(".job");
+
+  let encontradas = 0;
+
+  vagas.forEach(vaga => {
+
+    const correspondeTermo =
+
+      vaga.dataset.termo.includes(termo);
+
+    const correspondeCidade =
+
+      vaga.dataset.cidade.includes(cidade) ||
+
+      vaga.innerText.toLowerCase().includes(cidade);
+
+    const mostrar = correspondeTermo && correspondeCidade;
+
+    vaga.style.display = mostrar ? "block" : "none";
+
+    if (mostrar) encontradas++;
+
+  });
+
+  document.getElementById("semResultados").style.display =
+
+    encontradas ? "none" : "block";
+
+}
+
+</script>
+
+</body>
+
+</html>
